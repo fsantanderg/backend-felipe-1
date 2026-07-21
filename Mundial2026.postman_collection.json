@@ -1,0 +1,884 @@
+{
+  "info": {
+    "_postman_id": "40dbccc3-ea40-419e-b61a-9bc5c6717c62",
+    "name": "API Mundial 2026",
+    "description": "Colección de la Evaluación 1 — API del Mundial 2026.\n\nPensada para ejecutarse en orden, de arriba a abajo, sobre un servidor recién levantado (npm run dev). Cada request indica en su nombre el código de estado esperado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Selecciones",
+      "item": [
+        {
+          "name": "GET todas las selecciones (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/selecciones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "selecciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET selección por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/selecciones/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "selecciones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET selección inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/selecciones/99",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "selecciones",
+                "99"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET selecciones por continente (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/selecciones?continente=Europa",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "selecciones"
+              ],
+              "query": [
+                {
+                  "key": "continente",
+                  "value": "Europa"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET continente inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/selecciones?continente=Oceanía",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "selecciones"
+              ],
+              "query": [
+                {
+                  "key": "continente",
+                  "value": "Oceanía"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET solo campeonas (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/selecciones?campeon=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "selecciones"
+              ],
+              "query": [
+                {
+                  "key": "campeon",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Copas",
+      "item": [
+        {
+          "name": "GET todas las copas (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/copas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "copas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET copas de argentina (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/copas/argentina",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "copas",
+                "argentina"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET copas de CHILE en mayúsculas (200, lista vacía)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/copas/CHILE",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "copas",
+                "CHILE"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET copas de selección inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/copas/holanda",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "copas",
+                "holanda"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Estadísticas",
+      "item": [
+        {
+          "name": "GET estadísticas del torneo (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/estadisticas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Mundial 2026 — semifinales y final",
+      "item": [
+        {
+          "name": "GET final antes de jugarse (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET semifinal aún no jugada (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST semifinal 1: Chile vs Argentina (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 2,\n    \"goles\": 2\n  },\n  \"visita\": {\n    \"seleccionId\": 5,\n    \"goles\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST semifinal 1 repetida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 2,\n    \"goles\": 2\n  },\n  \"visita\": {\n    \"seleccionId\": 5,\n    \"goles\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST semifinal 2: Alemania vs Francia (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 6,\n    \"goles\": 3\n  },\n  \"visita\": {\n    \"seleccionId\": 9,\n    \"goles\": 2\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST semifinal 3: Brasil vs España (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "3"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 1,\n    \"goles\": 1\n  },\n  \"visita\": {\n    \"seleccionId\": 13,\n    \"goles\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST semifinal 4: Inglaterra vs Italia (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "4"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 14,\n    \"goles\": 2\n  },\n  \"visita\": {\n    \"seleccionId\": 3,\n    \"goles\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST semifinal 5 fuera de rango (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "5"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 1,\n    \"goles\": 1\n  },\n  \"visita\": {\n    \"seleccionId\": 2,\n    \"goles\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST final con empate (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 2,\n    \"goles\": 1\n  },\n  \"visita\": {\n    \"seleccionId\": 6,\n    \"goles\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST final con selección inexistente (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 99,\n    \"goles\": 2\n  },\n  \"visita\": {\n    \"seleccionId\": 6,\n    \"goles\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST final sin visita (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 2,\n    \"goles\": 2\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET semifinal 1 con resultado (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET todas las semifinales (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/semifinals",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "semifinals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST final: Chile vs Alemania (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 2,\n    \"goles\": 2\n  },\n  \"visita\": {\n    \"seleccionId\": 6,\n    \"goles\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET final con resultado (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST final repetida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/final",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "final"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"local\": {\n    \"seleccionId\": 2,\n    \"goles\": 2\n  },\n  \"visita\": {\n    \"seleccionId\": 6,\n    \"goles\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET copas de chile tras el título (200, [2026])",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/copas/chile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "copas",
+                "chile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Desafíos extra",
+      "item": [
+        {
+          "name": "GET tabla del grupo A (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/grupos/A/tabla",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "grupos",
+                "A",
+                "tabla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET tabla del grupo b en minúscula (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/grupos/b/tabla",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "grupos",
+                "b",
+                "tabla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET tabla de grupo inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/grupos/Z/tabla",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "grupos",
+                "Z",
+                "tabla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET camino de Chile al título (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/camino/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "camino",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET camino de selección sin partidos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/worldcup/2026/camino/4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "worldcup",
+                "2026",
+                "camino",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET ruta inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/noexiste",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "noexiste"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
