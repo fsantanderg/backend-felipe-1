@@ -85,6 +85,32 @@ app.get('/api/selecciones/:id', (req, res) => {
 })
 
 // ---------------------------------------------------------------------------
+// 5. Rutas de copas
+// ---------------------------------------------------------------------------
+
+// Cada selección tiene su propio array de copas: con map quedarían 16 arrays
+// anidados dentro de otro array. flatMap hace la misma transformación y
+// aplana el resultado en una sola lista, que es justo lo que quiero devolver.
+// Como flatMap ya devolvió un array nuevo, ordenarlo con sort no toca los datos.
+app.get('/api/copas', (req, res) => {
+  const copas = selecciones.flatMap((s) => s.copas).sort((a, b) => a - b)
+
+  res.status(200).json(copas)
+})
+
+app.get('/api/copas/:seleccion', (req, res) => {
+  const seleccion = buscarSeleccionPorNombre(req.params.seleccion)
+
+  // "No existe" y "no tiene" son cosas distintas: si la selección no está,
+  // es 404; si existe pero nunca ganó, la respuesta correcta es 200 con [].
+  if (!seleccion) {
+    return res.status(404).json({ error: `No existe la selección ${req.params.seleccion}` })
+  }
+
+  res.status(200).json(seleccion.copas)
+})
+
+// ---------------------------------------------------------------------------
 // 9. Ruta no encontrada y arranque
 // ---------------------------------------------------------------------------
 
