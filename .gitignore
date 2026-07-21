@@ -1,0 +1,8 @@
+node_modules/
+
+# Nunca subir credenciales ni configuración local
+.env
+.env.local
+
+dist/
+.DS_Store

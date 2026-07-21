@@ -1,0 +1,16 @@
+{
+  "name": "backend-felipe-1",
+  "version": "1.0.0",
+  "description": "Evaluación 1 — API REST del Mundial 2026 (Diplomado Backend y APIs REST)",
+  "type": "module",
+  "main": "server.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.2"
+  }
+}
