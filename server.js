@@ -54,6 +54,12 @@ const validarPartido = (body) => {
     return 'Faltan datos: se requiere local y visita, cada uno con seleccionId y goles'
   }
 
+  // El id debe ser el número tal cual aparece en los datos: exigir el tipo
+  // correcto evita que un "2" (texto) o un true se cuelen como si fueran ids.
+  if (!Number.isInteger(local.seleccionId) || !Number.isInteger(visita.seleccionId)) {
+    return 'El seleccionId debe ser el id numérico de la selección'
+  }
+
   // Un marcador real es un entero >= 0: Number.isInteger rechaza de una vez
   // textos ("2"), decimales, null y NaN.
   if (!Number.isInteger(local.goles) || local.goles < 0
@@ -356,11 +362,16 @@ app.use((req, res) => {
   res.status(404).json({ error: `La ruta ${req.originalUrl} no existe` })
 })
 
-// Manejador de errores (4 argumentos): atrapa, por ejemplo, un body con JSON
-// malformado. Sin esto el servidor respondería un error en HTML; con esto
-// responde 400 en JSON y nunca se cae.
+// Manejador de errores (4 argumentos): atrapa cualquier error al procesar la
+// petición. Sin esto el servidor respondería un error en HTML; con esto
+// responde 400 en JSON y nunca se cae. Distingo el caso más común (un body
+// con JSON malformado) para dar un mensaje más útil.
 app.use((error, req, res, next) => {
-  res.status(400).json({ error: 'JSON inválido en el cuerpo de la petición' })
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'JSON inválido en el cuerpo de la petición' })
+  }
+
+  res.status(400).json({ error: 'Petición inválida' })
 })
 
 app.listen(PORT, () => {
